@@ -26,6 +26,10 @@
 
 defined('MOODLE_INTERNAL') || die;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $plugin->version  = 2025043000;
 $plugin->requires = 2020060900;
 $plugin->component = 'tool_delivery';
@@ -35,4 +39,4 @@ $plugin->dependencies = array('local_aplpdf' => '2026010100');
 $plugin->supported = [403, 405];
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0000';
+$plugin->codeincrement = '4.5.0001';

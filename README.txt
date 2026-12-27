@@ -182,3 +182,8 @@ Cmnd_Alias DELIVERY = GOBACK,UPDATE,SYNCBACK,SVNTOPROD,SUPERSYNCBACK
 
 # Allows www-data to run as moodleadm for running the delivery commands
 www-data ALL=(moodleadm) NOPASSWD: DELIVERY
+
+=============== 2025043000 (X.X.0001) :
+
+Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
