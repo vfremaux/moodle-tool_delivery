@@ -39,4 +39,4 @@ $plugin->dependencies = array('local_aplpdf' => '2026010100');
 $plugin->supported = [403, 405];
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0001';
+$plugin->codeincrement = '4.5.0002';
