@@ -1,12 +1,34 @@
 <?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Language strings of the tool_delivery plugin.
+ *
+ * @package tool_delivery
+ * @copyright  2010 David Mudrak <david.mudrak@gmail.com>
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 $string['accesstools'] = 'Aller aux outils de livraison';
-$string['application'] = 'Application';
 $string['action'] = 'Commande';
+$string['application'] = 'Application';
 $string['backtoprod'] = 'Rétablir la production';
 $string['clearreportarea'] = 'Vider la zone de fichiers';
 $string['closesession'] = 'Clôturer la session en cours';
@@ -46,9 +68,9 @@ $string['save'] = 'Enregistrer';
 $string['saveandclose'] = 'Enregistrer et clôturer';
 $string['savesessiondata'] = 'Sauvegarder les données de session';
 $string['security'] = 'Sécurisation de la livraison';
+$string['sessionclosing'] = 'Fermeture de session de livraison sur {$a}';
 $string['sessionend'] = 'Fin de session';
 $string['sessionopening'] = 'Ouverture de session de livraison sur {$a}';
-$string['sessionclosing'] = 'Fermeture de session de livraison sur {$a}';
 $string['sessionstart'] = 'Début de session';
 $string['sessiontitle'] = 'Titre de session';
 $string['sudomodeon'] = 'Mode "sudo" : Actif';

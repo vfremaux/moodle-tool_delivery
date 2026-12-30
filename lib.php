@@ -19,12 +19,15 @@ defined('MOODLE_INTERNAL') || die;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
+ * Lib of the tool_delivery plugin.
+ *
  * @package    tool_delivery
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright Valery Fremaux
  */
 
 require_once($CFG->dirroot.'/admin/tool/delivery/pdfgenerate.php');
@@ -34,12 +37,20 @@ require_once($CFG->dirroot.'/admin/tool/delivery/mailtemplatelib.php');
  * notify stakeholders
  */
 function tool_delivery_open_session($session) {
-    global $DB, $CFG, $USER, $SITE;
-    
+    global $USER, $SITE;
+
     $config = get_config('tool_delivery');
 
-    $posttext = tool_delivery_compile_mail_template('deliverySessionOpen', array('SITE' => $SITE->fullname, 'DESCR' => $session->description), $USER->lang);
-    $posthtml = tool_delivery_compile_mail_template('deliverySessionOpenHtml', array('SITE' => $SITE->fullname, 'DESCR' => $session->description), $USER->lang);
+    $posttext = tool_delivery_compile_mail_template(
+        'deliverySessionOpen',
+        ['SITE' => $SITE->fullname, 'DESCR' => $session->description],
+        $USER->lang
+    );
+    $posthtml = tool_delivery_compile_mail_template(
+        'deliverySessionOpenHtml',
+        ['SITE' => $SITE->fullname, 'DESCR' => $session->description],
+        $USER->lang
+    );
 
     if (!empty($config->sessionopenrecipients)) {
         $recipients = explode(',', $config->sessionopenrecipients);
@@ -52,7 +63,7 @@ function tool_delivery_open_session($session) {
             }
         }
     }
-    
+
     ini_set('apc.enabled', 0);
 }
 
@@ -61,12 +72,12 @@ function tool_delivery_open_session($session) {
  * send the document among with notification
  */
 function tool_delivery_close_session($session) {
-    global $DB, $CFG, $USER, $SITE;
+    global $DB, $USER, $SITE;
 
     $config = get_config('tool_delivery');
 
     // Produce PDF report.
-    $sessionlog = $DB->get_records('tool_delivery_session_log', array('sessionid' => $session->id));
+    $sessionlog = $DB->get_records('tool_delivery_session_log', ['sessionid' => $session->id]);
     if ($sessionlog) {
         $pdfstring = generate_pdf($session, $sessionlog);
     } else {
@@ -85,8 +96,8 @@ function tool_delivery_close_session($session) {
     $filerec->filepath = '/';
     $filerec->filename = 'delivery_report_'.strftime('%Y%m%d_%H%I%S').'.pdf';
     $storedfile = $fs->create_file_from_string($filerec, $pdfstring);
-    
-    // get report physical location for attachment
+
+    // Get report physical location for attachment.
     $contenthash = $storedfile->get_contenthash();
     $pathhash = tool_delivery_get_path_from_hash($contenthash);
     $attachment = '/filedir/'.$pathhash.'/'.$contenthash;
@@ -94,17 +105,25 @@ function tool_delivery_close_session($session) {
         echo 'No attachment as '.$pathhash.'/'.$contenthash;
     }
 
-    // prepare email
-    $posttext = tool_delivery_compile_mail_template('deliverySessionClose', array('SITE' => $SITE->fullname), $USER->lang);
-    $posthtml = tool_delivery_compile_mail_template('deliverySessionCloseHtml', array('SITE' => $SITE->fullname), $USER->lang);
+    // Prepare email.
+    $posttext = tool_delivery_compile_mail_template('deliverySessionClose', ['SITE' => $SITE->fullname], $USER->lang);
+    $posthtml = tool_delivery_compile_mail_template('deliverySessionCloseHtml', ['SITE' => $SITE->fullname], $USER->lang);
     $postsubject = get_string('newdeliverysession', 'tool_delivery');
 
     if (!empty($config->sessionopenrecipients)) {
         $recipients = explode(',', $config->sessionopenrecipients);
         foreach ($recipients as $r) {
-            if ($destination = $DB->get_record('user', array('email' => $r))) {
+            if ($destination = $DB->get_record('user', ['email' => $r])) {
                 $postsubject = get_string('sessionclosing', 'tool_delivery', $SITE->shortname);
-                @email_to_user($destination, $USER, $postsubject, $posttext, $posthtml, $attachment, get_string('deliveryreport', 'tool_delivery').'.pdf');
+                @email_to_user(
+                    $destination,
+                    $USER,
+                    $postsubject,
+                    $posttext,
+                    $posthtml,
+                    $attachment,
+                    get_string('deliveryreport', 'tool_delivery').'.pdf'
+                );
             }
         }
     }
@@ -113,11 +132,10 @@ function tool_delivery_close_session($session) {
 }
 
 /**
- * this function publicizes retireval of the physical path to 
+ * this function publicizes retireval of the physical path to
  * a file stored for mail attachement or for PDF generation.
  */
 function tool_delivery_get_path_from_hash($contenthash) {
-    global $CFG;
 
     $l1 = $contenthash[0].$contenthash[1];
     $l2 = $contenthash[2].$contenthash[3];
@@ -127,6 +145,7 @@ function tool_delivery_get_path_from_hash($contenthash) {
 /**
  * Sends the files for sharedresources
  *
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function tool_delivery_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload) {
     global $CFG;
@@ -143,7 +162,7 @@ function tool_delivery_pluginfile($course, $cm, $context, $filearea, $args, $for
     if ($filearea === 'reports') {
         $relativepath = implode('/', $args);
         $fullpath = "/{$systemcontext->id}/tool_delivery/reports/{$itemid}/{$relativepath}";
-        $lifetime = 0; // no caching here
+        $lifetime = 0; // No caching here.
 
     } else {
         return false;
@@ -154,6 +173,6 @@ function tool_delivery_pluginfile($course, $cm, $context, $filearea, $args, $for
         return false;
     }
 
-    // finally send the file
+    // Finally send the file.
     send_stored_file($file, $lifetime, 0, false);
 }

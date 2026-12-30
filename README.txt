@@ -191,3 +191,8 @@ written without spaces. No functional change.
 =============== 2025043000 (X.X.0002) :
 
 Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that only declare a class.
+
+=============== 2025043000 (X.X.0003) :
+
+Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
+functional change.

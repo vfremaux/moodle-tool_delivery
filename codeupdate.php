@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Codeupdate of the tool_delivery plugin.
+ *
  * @package    tool_delivery
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2010 David Mudrak <david.mudrak@gmail.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -117,11 +119,11 @@ if ($mform->is_cancelled()) {
         }
 
         if (!is_file($deliverycmdfile)) {
-            print_error('errornotfound', 'tool_delivery', '', $deliverycmdfile);
+            throw new moodle_exception('errornotfound', 'tool_delivery', '', $deliverycmdfile);
         }
 
         if (!is_executable($deliverycmdfile) && !$debug && !$config->sudouser) {
-            print_error('errornotexecutable', 'tool_delivery', '', $deliverycmdfile);
+            throw new moodle_exception('errornotexecutable', 'tool_delivery', '', $deliverycmdfile);
         }
 
         if ($config->enablesessions) {
@@ -151,17 +153,17 @@ if ($mform->is_cancelled()) {
         if (function_exists('apc_clear_cache')) {
             apc_clear_cache('opcode');
         }
-        sleep(2); // let the operation perform in stable
+        sleep(2); // Let the operation perform in stable.
         $result .= "Executing: $deliverycmd <br/>";
         exec($deliverycmd, $output, $return);
-        sleep(6); // let the operation perform in stable
+        sleep(6); // Let the operation perform in stable.
         if ($return == 126) {
             $result .= "Result: <span style=\"color:#D00000\">Could not execute \"$deliverycmd\". Permission problem</span><br/>";
-        } elseif ($return == 127) {
+        } else if ($return == 127) {
             $result .= "Result: <span style=\"color:#D00000\">Could not execute \"$deliverycmd\". Command not found.</span><br/>";
         } else {
             $result .= "Result: $return<br/>";
-            // on success, clear the APC cache for avoiding cache misloads
+            // On success, clear the APC cache for avoiding cache misloads.
             if (function_exists('apc_clear_cache')) {
                 apc_clear_cache('opcode');
             }
@@ -186,13 +188,13 @@ if ($mform->is_cancelled()) {
 echo $OUTPUT->header();
 
 if (is_dir($config->prodscriptpath.'/'.$config->dir.'-'.strtoupper($config->method))) {
-    echo $OUTPUT->box(get_string('deliverystate', 'tool_delivery'), 'delivery deliverystate'); 
+    echo $OUTPUT->box(get_string('deliverystate', 'tool_delivery'), 'delivery deliverystate');
 } else {
-    echo $OUTPUT->box(get_string('productionstate', 'tool_delivery'), 'production deliverystate'); 
+    echo $OUTPUT->box(get_string('productionstate', 'tool_delivery'), 'production deliverystate');
 }
 
 if ($config->sudo) {
-    $OUTPUT->box(get_string('sudomodeon','tool_delivery'), 'sudosignal'); 
+    $OUTPUT->box(get_string('sudomodeon', 'tool_delivery'), 'sudosignal');
 }
 
 // Need refresh till situation may have changed in the meanwhile.

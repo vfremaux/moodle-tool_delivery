@@ -19,46 +19,51 @@ defined('MOODLE_INTERNAL') || die;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
+ * Delivery form of the tool_delivery plugin.
+ *
  * @package    tool_delivery
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright Valery Fremaux
  */
 
-require_once $CFG->libdir.'/formslib.php';
+require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Delivery Form class.
+ */
 class Delivery_Form extends moodleform {
 
-    function definition() {
-        global $CFG;
+    /**
+     * Form definition.
+     */
+    public function definition() {
 
         $mform = $this->_form;
-        
+
         $config = get_config('tool_delivery');
 
         if (is_dir($config->prodscriptpath.'/'.$config->dir.'-'.strtoupper($config->method))) {
-            $state = 'delivery';
             $prodcmd = 'cmd1';
             $delivcmd = 'cmd';
-            $deliveryoptions = array();
-            $prodoptions = array('disabled' => true);
+            $deliveryoptions = [];
+            $prodoptions = ['disabled' => true];
         } else {
-            $state = 'prod';
             $prodcmd = 'cmd';
             $delivcmd = 'cmd1';
-            $deliveryoptions = array('disabled' => true);
-            $prodoptions = array();
+            $deliveryoptions = ['disabled' => true];
+            $prodoptions = [];
         }
-
 
         $mform->addElement('header', 'h1', '');
         $mform->setExpanded('h1');
         $mform->addElement('radio', $prodcmd, '', get_string('syncback', 'tool_delivery'), 'syncback', $prodoptions);
         $mform->addElement('radio', $prodcmd, '', get_string('supersyncback', 'tool_delivery'), 'supersyncback', $prodoptions);
 
-        $mform->addElement('text', 'synccomponentpath', get_string('componentpath', 'tool_delivery'), array('size' => 40));
+        $mform->addElement('text', 'synccomponentpath', get_string('componentpath', 'tool_delivery'), ['size' => 40]);
         $mform->setType('synccomponentpath', PARAM_PATH);
 
         $mform->addElement('header', 'h2', '');
@@ -69,10 +74,10 @@ class Delivery_Form extends moodleform {
         $mform->setExpanded('h3');
         $mform->addElement('radio', $delivcmd, '', get_string('update', 'tool_delivery'), 'update', $deliveryoptions);
 
-        $mform->addElement('text', 'componentpath', get_string('componentpath', 'tool_delivery'), array('size' => 40));
+        $mform->addElement('text', 'componentpath', get_string('componentpath', 'tool_delivery'), ['size' => 40]);
         $mform->setType('componentpath', PARAM_PATH);
 
-        $mform->addElement('textarea', 'comment', get_string('comment', 'tool_delivery'), array('cols' => 40, 'rows' => 4));
+        $mform->addElement('textarea', 'comment', get_string('comment', 'tool_delivery'), ['cols' => 40, 'rows' => 4]);
         $mform->setType('comment', PARAM_TEXT);
 
         $mform->addElement('header', 'h4', '');
@@ -82,6 +87,12 @@ class Delivery_Form extends moodleform {
         $this->add_action_buttons(true, get_string('run', 'tool_delivery'));
     }
 
-    function validation($data, $files = array()) {
+    /**
+     * Form validation.
+     * @param object $data
+     * @param array $files
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
+    public function validation($data, $files = []) {
     }
 }

@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Index of the tool_delivery plugin.
+ *
  * @package    tool_delivery
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2010 David Mudrak <david.mudrak@gmail.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -40,13 +42,13 @@ require_capability('moodle/site:config', $systemcontext);
 
 $fs = get_file_storage();
 
-$lastsession = $DB->get_record('tool_delivery_session', array(), 'id,MAX(timecreated)');
+$lastsession = $DB->get_record('tool_delivery_session', [], 'id,MAX(timecreated)');
 if ($action == 'clear') {
-    // deleting reports and reopen if last session
+    // Deleting reports and reopen if last session.
     $fs->delete_area_files($systemcontext->id, 'tool_delivery', 'reports', $sessionid);
-    $session = $DB->get_record('tool_delivery_session', array('id' => $sessionid));
+    $session = $DB->get_record('tool_delivery_session', ['id' => $sessionid]);
     if ($session->id == $lastsession->id) {
-        $DB->set_field('tool_delivery_session', 'timeclosed', 0, array('id' => $sessionid));
+        $DB->set_field('tool_delivery_session', 'timeclosed', 0, ['id' => $sessionid]);
     }
 }
 
@@ -66,7 +68,7 @@ $sql = "
         s.timecreated DESC
     ";
 
-$sessions = $DB->get_records_sql($sql, array());
+$sessions = $DB->get_records_sql($sql, []);
 
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($url);
@@ -88,15 +90,22 @@ $logsstr = get_string('sessionlogs', 'tool_delivery');
 $reportsstr = get_string('reports', 'tool_delivery');
 $userstr = get_string('user');
 
-$table->head = array("<b>$datestartstr</b>", "<b>$dateendstr</b>", "<b>$titlestr</b>", "<b>$logsstr</b>", "<b>$reportsstr</b>", "<b>$userstr</b>");
-$table->size = array('10%', '10%', '60%', '10%', '10%');
+$table->head = [
+    "<b>$datestartstr</b>",
+    "<b>$dateendstr</b>",
+    "<b>$titlestr</b>",
+    "<b>$logsstr</b>",
+    "<b>$reportsstr</b>",
+    "<b>$userstr</b>",
+];
+$table->size = ['10%', '10%', '60%', '10%', '10%'];
 
 $last = null;
 $l = false;
 
 if ($sessions) {
     foreach ($sessions as $s) {
-        // capturates last session
+        // Capturates last session.
         if (!$l) {
              $last = $s;
              $l = true;
@@ -106,27 +115,37 @@ if ($sessions) {
         $reports = $fs->get_area_files($systemcontext->id, 'tool_delivery', 'reports', $s->id);
         $reportstring = '';
         foreach ($reports as $r) {
-            $reporturl = moodle_url::make_pluginfile_url($systemcontext->id, 'tool_delivery', 'reports', $s->id, $r->get_filepath(), $r->get_filename());
+            $reporturl = moodle_url::make_pluginfile_url(
+                $systemcontext->id,
+                'tool_delivery',
+                'reports',
+                $s->id,
+                $r->get_filepath(),
+                $r->get_filename()
+            );
             $reportstring .= html_writer::link($reporturl, $r->get_filename()).'<br/>';
         }
-        
+
         $cleararealink = '';
         if ($lastsession && ($s->id == $lastsession->id)) {
-            $cleararealink = html_writer::link($url.'?sessionid='.$s->id.'&what=clear', get_string('clearreportarea', 'tool_delivery'));
+            $cleararealink = html_writer::link(
+                $url.'?sessionid='.$s->id.'&what=clear',
+                get_string('clearreportarea', 'tool_delivery')
+            );
         }
-        
-        $user = $DB->get_record('user', array('id' => $s->userid));
-        $data = array();
+
+        $user = $DB->get_record('user', ['id' => $s->userid]);
+        $data = [];
         $data[] = strftime('%Y-%a-%d %H:%I:%S', $s->timecreated);
-        $data[] = ($s->timeclosed) ? strftime('%Y-%a-%d %H:%I:%S', $s->timeclosed) :  '' ;
+        $data[] = ($s->timeclosed) ? strftime('%Y-%a-%d %H:%I:%S', $s->timeclosed) : '';
         $data[] = $s->title;
         $data[] = $s->logs;
-        $data[] = ($reportstring) ? $reportstring.'<br/>'.$cleararealink : '' ;
+        $data[] = ($reportstring) ? $reportstring.'<br/>'.$cleararealink : '';
         $data[] = fullname($user);
 
         $table->data[] = $data;
     }
-    
+
     echo html_writer::table($table);
 } else {
     echo $OUTPUT->box($OUTPUT->notification(get_string('nosessions', 'tool_delivery')));
@@ -137,7 +156,10 @@ if (is_null($last) || $last->timeclosed) {
     echo '<a href="session.php?what=open">'.get_string('opensession', 'tool_delivery').'</a>';
 } else {
     echo '<a href="codeupdate.php">'.get_string('continuesession', 'tool_delivery').'</a>';
-    echo '&nbsp;-&nbsp;<a href="session.php?what=close&sessionid='.$last->id.'">'.get_string('closesession', 'tool_delivery').'</a>';
+    echo '&nbsp;-&nbsp;<a href="session.php?what=close&sessionid='.$last->id.'">'.get_string(
+        'closesession',
+        'tool_delivery'
+    ).'</a>';
 }
 echo '</p>';
 

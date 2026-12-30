@@ -18,7 +18,6 @@
  * Version details.
  *
  * @package     tool_delivery
- * @category    tool
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @copyright   2014 Valery Fremaux (http://www.mylearningfactory.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -35,8 +34,8 @@ $plugin->requires = 2020060900;
 $plugin->component = 'tool_delivery';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '4.5.0 Build(2025043000)';
-$plugin->dependencies = array('local_aplpdf' => '2026010100');
+$plugin->dependencies = ['local_aplpdf' => '2026010100'];
 $plugin->supported = [403, 405];
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0002';
+$plugin->codeincrement = '4.5.0003';

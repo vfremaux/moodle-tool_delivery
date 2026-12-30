@@ -14,16 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Language strings of the tool_delivery plugin.
+ *
+ * @package tool_delivery
+ * @copyright  2010 David Mudrak <david.mudrak@gmail.com>
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Privacy.
-$string['privacy:metadata'] = "The Code Delivery tool does not store any data belonging to users";
-
 $string['accesstools'] = 'Go to delivery tools';
-$string['application'] = 'Application';
 $string['action'] = 'Command';
+$string['application'] = 'Application';
 $string['backtoprod'] = 'Plug in back';
 $string['clearreportarea'] = 'Clear report file area';
 $string['closesession'] = 'Close last session';
@@ -59,6 +65,8 @@ $string['nosessions'] = 'No delivery sessions';
 $string['opensession'] = 'Open new session';
 $string['outputstatus'] = 'Output state';
 $string['pluginname'] = 'Code Delivery Tools';
+$string['privacy:metadata'] = "The Code Delivery tool does not store any data belonging to users";
+
 $string['productionstate'] = 'Production State';
 $string['reports'] = 'Reports';
 $string['reporttitle'] = 'Code delivery report';
@@ -67,10 +75,10 @@ $string['save'] = 'Save';
 $string['saveandclose'] = 'Save and close';
 $string['savesessiondata'] = 'Save session information';
 $string['security'] = 'Access security';
+$string['sessionclosing'] = 'Closing delivery session on {$a}';
 $string['sessionend'] = 'Session end';
 $string['sessionlogs'] = 'Session logs';
 $string['sessionopening'] = 'Opening delivery session on {$a}';
-$string['sessionclosing'] = 'Closing delivery session on {$a}';
 $string['sessionstart'] = 'Session start';
 $string['sessiontitle'] = 'Session title';
 $string['sudomodeon'] = 'Sudo Mode: On';

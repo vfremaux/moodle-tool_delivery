@@ -21,14 +21,19 @@
 /**
  * Language customization report upgrades
  *
- * @package    tool
+ * @package    tool_delivery
  * @subpackage delivery
  * @copyright  2010 David Mudrak <david.mudrak@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+/**
+ * Xmldb tool delivery upgrade.
+ * @param mixed $oldversion
+ * @return bool
+ */
 function xmldb_tool_delivery_upgrade($oldversion) {
-    global $CFG, $DB, $OUTPUT;
+    global $DB;
 
     $dbman = $DB->get_manager();
 
@@ -50,7 +55,7 @@ function xmldb_tool_delivery_upgrade($oldversion) {
         $table->add_field('sent', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
 
         // Adding keys to table tool_delivery_session.
-        $table->add_key('primary', XMLDB_KEY_PRIMARY, array('id'));
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
 
         // Conditionally launch create table for tool_delivery_session.
         if (!$dbman->table_exists($table)) {
@@ -69,7 +74,7 @@ function xmldb_tool_delivery_upgrade($oldversion) {
         $table->add_field('timeupdated', XMLDB_TYPE_INTEGER, '11', null, XMLDB_NOTNULL, null, null);
 
         // Adding keys to table tool_delivery_session_log.
-        $table->add_key('primary', XMLDB_KEY_PRIMARY, array('id'));
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
 
         // Conditionally launch create table for tool_delivery_session_log.
         if (!$dbman->table_exists($table)) {
