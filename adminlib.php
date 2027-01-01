@@ -40,7 +40,6 @@ if (!class_exists('admin_setting_configimage')) {
      * Admin setting configimage class.
      */
     class admin_setting_configimage extends admin_setting {
-
         /** @var mixed Component. */
         public $component;
 

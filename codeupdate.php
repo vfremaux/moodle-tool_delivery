@@ -62,7 +62,6 @@ if ($mform->is_cancelled()) {
     }
 } else {
     if ($data = $mform->get_data()) {
-
         $workingpath = $config->prodscriptpath.'/'.$deliverypathext;
         chdir($workingpath);
 
@@ -127,7 +126,6 @@ if ($mform->is_cancelled()) {
         }
 
         if ($config->enablesessions) {
-
             $sql = "
                 SELECT
                     MAX(id) AS id

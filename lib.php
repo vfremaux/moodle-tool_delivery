@@ -56,7 +56,7 @@ function tool_delivery_open_session($session) {
         $recipients = explode(',', $config->sessionopenrecipients);
         if (!empty($recipients)) {
             foreach ($recipients as $r) {
-                $destination = new stdClass;
+                $destination = new stdClass();
                 $destination->email = $r;
                 $postsubject = get_string('sessionopening', 'tool_delivery', $SITE->shortname);
                 @email_to_user($destination, $USER, $postsubject, $posttext, $posthtml);
@@ -88,7 +88,7 @@ function tool_delivery_close_session($session) {
 
     // Add new report to file storage.
     $fs = get_file_storage();
-    $filerec = new StdClass;
+    $filerec = new StdClass();
     $filerec->contextid = $systemcontext->id;
     $filerec->component = 'tool_delivery';
     $filerec->filearea = 'reports';
@@ -163,7 +163,6 @@ function tool_delivery_pluginfile($course, $cm, $context, $filearea, $args, $for
         $relativepath = implode('/', $args);
         $fullpath = "/{$systemcontext->id}/tool_delivery/reports/{$itemid}/{$relativepath}";
         $lifetime = 0; // No caching here.
-
     } else {
         return false;
     }

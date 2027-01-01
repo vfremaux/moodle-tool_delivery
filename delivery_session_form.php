@@ -36,7 +36,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Delivery Session Form class.
  */
 class Delivery_Session_Form extends moodleform {
-
     /**
      * Form definition.
      */

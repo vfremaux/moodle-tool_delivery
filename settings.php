@@ -35,7 +35,6 @@ defined('MOODLE_INTERNAL') || die;
  */
 
 if ($hassiteconfig) {
-
     if (!isset($CFG->localdeliverymethod)) {
         set_config('localdeliverymethod', 'svn');
     }

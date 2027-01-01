@@ -223,7 +223,7 @@ function tool_delivery_check_page_break(&$pdf, $y) {
  * @package tool_delivery
  * @SuppressWarnings(PHPMD.ExcessiveParameterList)
  */
-function tool_delivery_print_text(&$pdf, $text, $x, $y, $l = '', $h = '', $align = 'L', $font='freeserif', $style = '', $size=10) {
+function tool_delivery_print_text(&$pdf, $text, $x, $y, $l = '', $h = '', $align = 'L', $font = 'freeserif', $style = '', $size = 10) {
 
     $pdf->setFont($font, $style, $size);
     $pdf->writeHTMLCell($l, $h, $x, $y, $text, 0, 1, 0, true, $align);
@@ -244,7 +244,7 @@ function tool_delivery_print_text(&$pdf, $text, $x, $y, $l = '', $h = '', $align
  * @return the new Y pos after the log line has been written
  * @package tool_delivery
  */
-function tool_delivery_print_log(&$pdf, $x, $y, $align, $font='freeserif', $style = '', $size = 10, $log = null) {
+function tool_delivery_print_log(&$pdf, $x, $y, $align, $font = 'freeserif', $style = '', $size = 10, $log = null) {
 
     $pdf->setFont($font, $style, $size);
     $pdf->SetXY($x, $y);
@@ -310,4 +310,3 @@ function tool_delivery_print_logo(&$pdf) {
     // Converts 72 dpi images into mm.
     $pdf->Image($realpath, 20, 20, $size[0] / 2.84, $size[1] / 2.84);
 }
-

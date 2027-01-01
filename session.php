@@ -98,7 +98,6 @@ if (optional_param('savetrack', '', PARAM_TEXT)) {
 
             // First save.
             $DB->update_record('tool_delivery_session', $data);
-
         } else {
             $data->timecreated = time();
             $data->timemodified = 0;

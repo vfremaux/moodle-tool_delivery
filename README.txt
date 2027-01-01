@@ -196,3 +196,8 @@ Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that
 
 Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
 functional change.
+
+=============== 2025043000 (X.X.0004) :
+
+Coding style: multi-line calls, class braces, control structures and switch cases now follow the PSR12 rules. No
+functional change.
